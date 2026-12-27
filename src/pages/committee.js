@@ -26,7 +26,7 @@ function Profile({ member }) {
         <div className={styles.name}>
           {linkedin ? (
             <Link to={linkedin} aria-label={`${name} on LinkedIn`}>
-              {name} <FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
+              {name}<FontAwesomeIcon icon={faLinkedin} aria-hidden="true" />
             </Link>
           ) : name}
         </div>

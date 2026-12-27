@@ -58,8 +58,9 @@
   letter-spacing: -.025em;
 }
 
+.name a { display: inline-flex; align-items: baseline; gap: 6px; }
 .name a:hover { text-decoration: underline; text-underline-offset: 4px; }
-.name svg { font-size: 14px; margin-left: 3px; }
+.name svg { font-size: 14px; flex: none; }
 .position { font-size: 15px; margin-top: 4px; }
 .course { text-wrap: balance; font-size: 12px; margin-top: 6px; color: var(--soc-muted); }
 
