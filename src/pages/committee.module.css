@@ -1,0 +1,191 @@
+.header {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  padding: 44px 0 32px;
+}
+
+.header h1 {
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1.05;
+}
+
+.header :global(.society-pixel-frame) { --pixel: clamp(14px, 1.6vw, 22px); }
+.header :global(.society-pixel-cluster--right) { top: -56px; }
+
+.chart {
+  --connector: 1px solid color-mix(in srgb, var(--soc-accent) 55%, var(--soc-bg));
+  --step: 24px;
+  --gap: 12px;
+  max-width: 1120px;
+  width: calc(100% - 2 * var(--soc-gutter));
+  margin-inline: auto;
+}
+
+.chart ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chart li { margin: 0; }
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.portrait {
+  flex: none;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: grid;
+  place-items: center;
+  background: var(--soc-pixel-periwinkle);
+  color: var(--soc-accent);
+  font: 500 30px 'EB Garamond', Georgia, serif;
+}
+
+.name {
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: -.025em;
+}
+
+.name a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.name svg { font-size: 14px; margin-left: 3px; }
+.position { font-size: 15px; margin-top: 4px; }
+.course { text-wrap: balance; font-size: 12px; margin-top: 6px; color: var(--soc-muted); }
+
+.year { white-space: nowrap; }
+
+.president {
+  max-width: 400px;
+  margin: auto;
+  padding: 20px;
+  background: var(--soc-accent);
+  color: var(--soc-accent-ink);
+}
+
+.president .profile { justify-content: center; }
+.president .name { font-size: 22px; }
+.president .course { color: inherit; opacity: .82; }
+
+.leaders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative;
+}
+
+.leaders .profile {
+  background: var(--soc-surface);
+  padding: 20px;
+}
+
+/* Each leader owns a third of the row. Join the centre of each column. */
+.leaders::before, .leaders li::before, .team::before {
+  content: '';
+  display: block;
+  border-left: var(--connector);
+}
+
+.leaders::before {
+  position: absolute;
+  top: var(--step);
+  left: calc(100% / 6);
+  right: calc(100% / 6);
+  height: var(--step);
+  border-top: var(--connector);
+  border-right: var(--connector);
+}
+
+.leaders li {
+  position: relative;
+  padding: calc(2 * var(--step)) var(--gap) 0;
+}
+
+.leaders li::before {
+  display: none;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: calc(2 * var(--step));
+}
+
+.leaders li:nth-child(2)::before { display: block; }
+
+.teams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 40px;
+}
+
+/* The VP above each team sits one third of the way in from the outer edge. */
+.team::before {
+  height: calc(2 * var(--step));
+  margin-left: calc(100% / 3);
+}
+
+.team:last-child::before { margin-left: calc(200% / 3); }
+.team header, .team ul { margin-inline: var(--gap); }
+.team header {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  padding: 18px 0;
+  border-top: 2px solid var(--soc-pixel-blue);
+}
+
+.team:last-child header { border-color: var(--soc-pixel-green); }
+.team header h2 { font-size: 36px; }
+.team header p { font-size: 14px; }
+.team li { border-top: 1px solid var(--soc-line); padding-block: 16px; }
+.team .portrait { width: 60px; height: 60px; }
+.team .name { font-size: 17px; }
+
+@media (min-width: 768px) and (max-width: 1150px) {
+  .chart { --gap: 7px; }
+  .leaders .profile { flex-direction: column; text-align: center; padding: 18px 10px; gap: 12px; }
+}
+
+@media (max-width: 767px) {
+  .header { padding: 32px 0 24px; }
+  .header :global(.society-pixel-cluster--left) { left: -82px; }
+  .header :global(.society-pixel-cluster--right) { right: -82px; }
+  .chart { --gap: 0px; max-width: 480px; }
+  .profile { gap: 12px; }
+  .portrait { width: 56px; height: 56px; }
+  .name { font-size: 17px; }
+  .position { font-size: 14px; }
+  .president { max-width: none; padding: 16px; }
+  .president .profile { justify-content: flex-start; }
+  .leaders, .teams { display: block; }
+  .leaders .profile { padding: 14px; }
+  .leaders::before, .team::before { display: none; }
+  .leaders li { padding: 14px 0 0 18px; }
+  .leaders li::before {
+    display: block;
+    left: 4px;
+    width: 14px;
+    height: calc(50% + 7px);
+    border-bottom: var(--connector);
+  }
+  .leaders li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    bottom: 0;
+    border-left: var(--connector);
+  }
+  .team { margin-top: 36px; }
+  .team header { display: block; }
+  .team header p { margin-top: 4px; }
+}
