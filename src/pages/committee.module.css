@@ -2,7 +2,7 @@
   position: relative;
   isolation: isolate;
   text-align: center;
-  padding: 44px 0 32px;
+  padding: 32px 0 24px;
 }
 
 .header h1 {
@@ -37,6 +37,7 @@
 .chart li { margin: 0; }
 .profile {
   display: flex;
+  position: relative;
   align-items: center;
   gap: 16px;
   line-height: 1.35;
@@ -107,6 +108,7 @@
     text-align: center;
     padding: 6px 8px 12px;
     gap: 12px;
+    height: 100%;
   }
   .leaders .portrait {
     outline: 1px solid var(--soc-line);
@@ -114,6 +116,8 @@
     box-shadow: 0 0 0 5px var(--surface);
   }
   .leaders .name { justify-content: center; }
+  .leaders .bio { display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .leaders .email { margin-top: auto; }
 }
 
 .teams {
@@ -130,17 +134,25 @@
 
 .stem { width: calc((100% - var(--inset)) / 3); height: 64px; }
 .team:last-child .stem { width: calc((200% + var(--inset)) / 3); }
-.team header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 14px;
-  position: relative;
-  border-left: var(--line);
-  padding: 0 0 8px var(--indent);
+.team summary {
+  list-style: none;
+  cursor: pointer;
+  color: var(--soc-accent);
 }
 
-.team header::before {
+.team summary::-webkit-details-marker { display: none; }
+
+.team > details > summary {
+  position: relative;
+  padding-left: var(--indent);
+  min-height: 44px;
+}
+
+.team > details[open] > summary, .teamMeta {
+  border-left: var(--line);
+}
+
+.team > details > summary::before {
   content: '';
   position: absolute;
   top: 14px;
@@ -152,8 +164,38 @@
   box-shadow: 0 0 0 4px var(--soc-bg);
 }
 
-.team header h2 { font-size: 36px; }
-.team header p { font-size: 14px; }
+.team summary h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: none;
+  font-size: 36px;
+}
+
+.teamMeta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  min-height: 36px;
+  padding-left: var(--indent);
+  color: var(--soc-muted);
+  font-size: 14px;
+}
+
+.chevron {
+  width: 14px;
+  height: 14px;
+  padding: 11px;
+  box-sizing: content-box;
+  border-radius: 50%;
+  background: var(--soc-surface);
+}
+
+.team details[open] > summary .chevron { transform: rotate(180deg); }
+.team summary:hover .chevron { background: var(--soc-accent); color: var(--soc-accent-ink); }
+
+.team .branches > li > .profile { padding-block: 10px; }
 .team .portrait { width: 60px; height: 60px; }
 .team .portrait + .portrait {
   margin-left: -12px;
@@ -162,12 +204,13 @@
 .team .name { font-size: 17px; }
 
 /* Rounded offshoots meet the centre of each portrait, even when names wrap. */
-.branches li {
+.branches > li {
   position: relative;
-  padding: 14px 0 14px var(--indent);
+  padding-left: var(--indent);
+  display: flow-root;
 }
 
-.branches li::before, .branches li:not(:last-child)::after {
+.branches > li > .profile::before, .branches > li:not(:last-child)::after {
   content: '';
   position: absolute;
   top: 0;
@@ -176,7 +219,8 @@
   height: 100%;
 }
 
-.branches li::before {
+.branches > li > .profile::before {
+  left: calc(-1 * var(--indent));
   height: 50%;
   width: calc(var(--indent) - 6px);
   border-bottom: var(--line);
@@ -184,13 +228,17 @@
 }
 
 @media (min-width: 768px) {
-  .leaders.branches li { padding: 0; }
-  .leaders.branches li::before, .leaders.branches li::after { display: none; }
+  .team .branches > li > .profile { min-height: 120px; }
+  .team .branches > li > .profile .email { min-height: 30px; }
+  .leaders.branches > li { padding: 0; }
+  .leaders.branches > li > .profile::before, .leaders.branches > li::after { display: none; }
 }
 
 @media (min-width: 768px) and (max-width: 1050px) {
-  .team header { display: block; }
-  .team li { min-height: 124px; display: flex; align-items: center; }
+  .teamMeta { min-height: 60px; align-content: start; }
+  .team .branches > li > .profile { min-height: 144px; }
+  .team .portraits { flex-direction: column; }
+  .team .portrait + .portrait { margin: -8px 0 0; }
   .team .portrait { width: 48px; height: 48px; }
   .team .profile { gap: 10px; }
 }
@@ -206,14 +254,110 @@
   .position { font-size: 14px; }
   .president { width: 100%; padding: 16px; border-radius: 28px; }
   .fork, .stem { display: none; }
-  .leaders, .teams, .team header { display: block; }
+  .leaders, .teams { display: block; }
   .chart .leaders { margin-left: 16px; }
+  .leaders .profile { padding-block: 12px; }
   .team { margin-top: 32px; padding-inline: 5px 0; }
-  .team header p { margin-top: 4px; }
-  .team header::before { box-shadow: 0 -12px 0 6px var(--soc-bg); }
+  .team > details > summary::before { box-shadow: 0 -12px 0 6px var(--soc-bg); }
+  .teamMeta { min-height: 0; padding-bottom: 8px; }
 }
 
 @media (max-width: 400px) {
-  .team .portraits:has(:nth-child(2)) { flex-direction: column; }
+  .team .portraits { flex-direction: column; }
   .team .portrait + .portrait { margin: -8px 0 0; }
+}
+
+.shortcuts, .footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.shortcuts {
+  justify-content: center;
+  margin: 12px auto 0;
+  gap: 4px 12px;
+}
+
+.shortcuts a, .shortcuts button, .chart .email, .chart .mailIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: 500 14px/1.4 'Geist', sans-serif;
+  color: var(--soc-accent);
+  min-height: 44px;
+}
+
+.shortcuts svg { font-size: 11px; }
+.shortcuts a, .shortcuts button {
+  padding: 0 12px;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+}
+
+.shortcuts button { background: var(--soc-surface); }
+.shortcuts a:hover, .chart .email:hover { text-decoration: underline; text-underline-offset: 4px; }
+.shortcuts button:hover, .chart .mailIcon:hover {
+  color: var(--soc-accent-ink);
+  background: var(--soc-accent);
+}
+
+.bio { min-width: 0; }
+.chart .email {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-height: 36px;
+}
+
+.email svg { flex: none; }
+.chart .president .email { color: inherit; }
+.president a:focus-visible { outline-color: currentColor; }
+.chart .mailIcon {
+  width: 44px;
+  flex: none;
+  margin-left: auto;
+  font-size: 16px;
+  border-radius: 50%;
+  background: var(--soc-surface);
+}
+
+.subcommittee {
+  margin: 0 0 12px;
+  background: var(--soc-surface);
+  border-radius: 16px;
+  padding: 0 14px;
+}
+
+.subcommittee summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  font-size: 15px;
+  font-weight: 550;
+}
+
+.subcommittee li { padding: 12px 0; border-top: 1px solid var(--soc-line); }
+.subcommittee .portrait { width: 42px; height: 42px; font-size: 20px; }
+.subcommittee .name { font-size: 15px; }
+.subcommittee .profile { gap: 10px; }
+
+@media (max-width: 767px) {
+  .shortcuts { gap: 4px; }
+  .shortcuts a, .shortcuts button { padding: 0 9px; font-size: 13px; }
+  .chart .email { min-height: 44px; }
+  .team .branches > li > .profile { gap: 10px; }
+  .subcommittee .profile .portrait { width: 36px; height: 36px; font-size: 15px; }
+}
+
+@media (max-width: 370px) {
+  .shortcuts a, .shortcuts button { padding: 0 6px; }
+  .shortcuts svg { display: none; }
+  .chart .email { font-size: 12px; }
+  .president .course { max-width: 25ch; }
+  .subcommittee .profile { align-items: flex-start; }
 }

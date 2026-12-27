@@ -60,6 +60,30 @@ This GitHub repository contains CD workflows, that will **automatically run** a 
 
 This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
 
+## Committee and subcommittees
+
+Edit `src/data/committee.js` to update `/committee/`. Each entry in a team's
+`heads` array represents one role. Put co-heads in the same `members` array.
+Add `subcommittees` alongside that array for the groups reporting to those heads.
+For example, to add a Content group under Development, replace the empty array
+on the Development entry with the following and supply the actual names.
+
+```js
+subcommittees: [
+  {
+    title: 'Content',
+    members: [
+      { name: 'Full name', position: 'Content Officer' },
+    ],
+  },
+],
+```
+
+Add more groups or members to the corresponding arrays. Empty groups stay hidden.
+Members can also have `image`, `linkedin`, `course` and `year` fields. Without a
+photo, the page shows initials. Set `email` on a team to share an inbox with its
+roles. A role or subcommittee can supply its own `email` to override that inbox.
+
 ## Image assets
 
 Photographs and graphics are served as static files from this repository. Keep the

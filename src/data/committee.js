@@ -1,6 +1,10 @@
+const leadershipEmail = 'info@uclai.co.uk'
+const eventsEmail = 'events@uclai.co.uk'
+
 export const president = {
   name: 'Yash Narain',
   position: 'President',
+  email: 'President@uclai.co.uk',
   image: 'Yash Narain.png',
   linkedin: 'https://www.linkedin.com/in/yash-narain',
   course: 'Computer Science and Philosophy',
@@ -10,6 +14,7 @@ export const president = {
 export const headOfOperations = {
   name: 'Venthan Kumenan',
   position: 'Head of Operations',
+  email: leadershipEmail,
 }
 
 export const operations = {
@@ -17,6 +22,7 @@ export const operations = {
   vp: {
     name: 'Eesha Mashruwala',
     position: 'Treasurer & VP of Operations',
+    email: leadershipEmail,
     image: 'Eesha Mashruwala.jpg',
     linkedin: 'https://www.linkedin.com/in/eesha-mashruwala',
     course: 'Robotics and AI',
@@ -25,6 +31,7 @@ export const operations = {
   heads: [
     {
       position: 'Head of Development',
+      subcommittees: [],
       members: [
         {
           name: 'Danial Faris',
@@ -49,6 +56,7 @@ export const operations = {
     },
     {
       position: 'Heads of Nexus',
+      email: 'nexus@uclai.co.uk',
       members: [
         {
           name: 'Aryan Rishi',
@@ -68,6 +76,7 @@ export const operations = {
     },
     {
       position: 'Head of Sponsorship',
+      email: 'partnerships@uclai.co.uk',
       members: [
         {
           name: 'Ashmit Mishra',
@@ -83,9 +92,11 @@ export const operations = {
 
 export const events = {
   title: 'Events',
+  email: eventsEmail,
   vp: {
     name: 'Amélie Romano',
     position: 'VP of Events',
+    email: eventsEmail,
     image: 'Amelie.jpeg',
     linkedin: 'https://www.linkedin.com/in/amelieromanogonzalez/',
     course: 'History, Politics & Economics',
@@ -118,6 +129,7 @@ export const events = {
     },
     {
       position: 'Head of Marketing',
+      subcommittees: [],
       members: [
         {
           name: 'Audrey Leo',
