@@ -108,6 +108,7 @@ const config = {
         items: [
           { to: '/', label: 'Home', position: 'left', exact: true },
           { to: '/about-us', label: 'About Us', position: 'left' },
+          { to: '/committee/', label: 'Committee', position: 'left' },
           {
             to: '/our-initiatives',
             position: 'left',
@@ -171,6 +172,8 @@ const config = {
           {
             title: 'More',
             items: [
+              { label: 'About Us', to: '/about-us/' },
+              { label: 'Committee', to: '/committee/' },
               {
                 label: 'Connect your AI',
                 to: '/connect/',

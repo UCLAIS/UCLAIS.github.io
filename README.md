@@ -60,12 +60,37 @@ This GitHub repository contains CD workflows, that will **automatically run** a 
 
 This website is built using [Docusaurus 2](https://docusaurus.io/), a modern static website generator.
 
+## Committee and subcommittees
+
+Edit `src/data/committee.js` to update `/committee/`. The first leadership entry
+is the president. The next three people share the second row. Each branch links
+to its VP and lists its teams. Representatives report to leadership as a group.
+
+Each team has a stable `id`, a `title`, and two arrays. Put co-heads together in
+`leads` and add subcommittee members to `members`. The page automatically adds
+a disclosure with a count and portrait previews when there are members. For
+example, a new team in either branch could look like this.
+
+```js
+{
+  id: 'content',
+  title: 'Content',
+  leads: [{ name: 'Full name', role: 'Head of Content' }],
+  members: [{ name: 'Full name', role: 'Content Subcommittee' }],
+}
+```
+
+A person needs a name and role. Optional fields are `linkedin`, `image` (a
+filename in `static/img/committee/`), `zoom`, `focus` (CSS object position) and
+`responsibility`. Missing portraits display initials. Set `email` once on a
+branch or team. The chart and search results share the same data.
+
 ## Image assets
 
 Photographs and graphics are served as static files from this repository. Keep the
 originals, then run `python3 scripts/optimise-images.py` with Pillow installed to
 regenerate the small WebP portraits, article images and homepage logo. Commit the
-generated files; visitors and production builds do not need an image service.
+generated files. Visitors and production builds do not need an image service.
 Committee thumbnails are sized for up to three times their displayed resolution.
 The original Jeremy Lo Ying Ping author photograph was copied from
 <https://jezz.me/img/jeremy_lo_ying_ping.jpg>.
