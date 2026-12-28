@@ -330,6 +330,15 @@ summary .toggle {
 .preview .portrait { outline: 2px solid var(--soc-bg); border-radius: 50%; }
 .preview .portrait + .portrait { margin-left: -8px; }
 .members[open] .preview, .members[open] .show, .members:not([open]) .hide { display: none; }
+/* Match the compact initial layout while the static page waits for React. */
+@media (max-width: 996px) and (scripting: enabled) {
+  :global(html[data-has-hydrated='false']) .members > .people,
+  :global(html[data-has-hydrated='false']) .members .hide { display: none; }
+  :global(html[data-has-hydrated='false']) .members .show { display: inline; }
+  :global(html[data-has-hydrated='false']) .members .preview { display: flex; }
+  :global(html[data-has-hydrated='false']) .members .toggle { transform: rotate(45deg); }
+  :global(html[data-has-hydrated='false']) .tools button { visibility: hidden; }
+}
 .members .people {
   --size: 44px;
   --name: 16px;

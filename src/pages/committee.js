@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import Head from '@docusaurus/Head'
 import Link from '@docusaurus/Link'
 import { useBaseUrlUtils } from '@docusaurus/useBaseUrl'
+import { useIsomorphicLayoutEffect } from '@docusaurus/theme-common'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLinkedin } from '@fortawesome/free-brands-svg-icons'
 import { faEnvelope } from '@fortawesome/free-regular-svg-icons'
@@ -148,7 +149,7 @@ function Team({ team: { id, title, email, leads, members } }) {
       <People people={leads} />
       {email && <Email address={email} label={title} compact />}
       {members.length > 0 && (
-        <details className={s.members}>
+        <details open className={s.members}>
           <summary>
             <span className={s.preview} aria-hidden="true">
               {members.slice(0, 3).map((person) => (
@@ -257,8 +258,18 @@ export default function Committee() {
   const chart = useRef(null)
   const search = useRef(null)
   const [query, setQuery] = useState('')
-  const [allOpen, setAllOpen] = useState(false)
+  const [allOpen, setAllOpen] = useState(true)
   const filtering = !!query.trim()
+
+  // Apply the compact default once. Resizing must preserve the visitor's choices.
+  useIsomorphicLayoutEffect(() => {
+    if (window.matchMedia('(max-width: 996px)').matches) {
+      chart.current.querySelectorAll('details details').forEach((team) => {
+        team.open = false
+      })
+      setAllOpen(false)
+    }
+  }, [])
 
   useEffect(() => {
     function shortcut(event) {
