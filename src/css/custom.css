@@ -345,7 +345,8 @@ html[data-theme='dark'] .society-career26-logo { filter: invert(1); }
   .society-principles { grid-template-columns: 1fr; gap: 24px; }
   .society-goals { grid-template-columns: 1fr; gap: 30px; }
   .footer { padding-top: 36px; }
-  .footer__col { margin-bottom: 28px; }
+  .footer .footer__links { margin-inline: 0; }
+  .footer .footer__col { margin-bottom: 28px; padding-inline: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
