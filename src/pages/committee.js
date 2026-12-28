@@ -13,7 +13,7 @@ import s from './committee.module.css'
 
 const [president, ...officers] = leadership
 const sections = [
-  { id: 'leadership', title: 'Leadership', people: leadership, email: contacts.leadership },
+  { id: 'leadership', title: 'Leadership', people: leadership },
   ...branches,
   { id: 'representatives', title: 'Representatives', people: representatives },
 ]
@@ -121,7 +121,6 @@ function Leadership() {
   return (
     <section id="leadership" className={s.leadership} aria-labelledby="leaders-title">
       <h2 id="leaders-title">Leadership</h2>
-      <Email address={contacts.leadership} label="leadership" />
       <div className={s.president}>
         <Profile person={president}>
           <Email address={contacts.president} label="the president" />
@@ -321,7 +320,13 @@ export default function Committee() {
       </Head>
       <div className={s.directory} id="committee">
         <header className={s.header}>
-          <h1>Our committee</h1>
+          <div>
+            <h1>Our committee</h1>
+            <div className={s.enquiries}>
+              General enquiries
+              <Email address={contacts.general} label="UCL AI Society" />
+            </div>
+          </div>
           <div role="search" className={s.search}>
             <FontAwesomeIcon icon={faMagnifyingGlass} aria-hidden="true" />
             <input

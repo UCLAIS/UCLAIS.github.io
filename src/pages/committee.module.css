@@ -35,8 +35,17 @@
   justify-content: space-between;
   gap: 8px 16px;
 }
-.header { padding: clamp(24px, 2.25vw, 36px) 0 20px; }
+.header { padding: clamp(20px, 2vw, 32px) 0 14px; }
 .header h1 { font-size: clamp(50px, 4.9vw, 70px); line-height: 1.04; font-weight: 450; }
+.enquiries {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 12px;
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--soc-muted);
+}
 
 .search {
   display: flex;
@@ -180,7 +189,7 @@ summary .toggle {
   --name: clamp(17px, 1.5vw, 20px);
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-areas: 'title president mail' 'lines lines lines' 'officers officers officers';
+  grid-template-areas: 'title president .' 'lines lines lines' 'officers officers officers';
   align-items: center;
   position: relative;
   isolation: isolate;
@@ -189,7 +198,6 @@ summary .toggle {
 }
 .directory h2 { font-size: clamp(32px, 3vw, 40px); }
 .leadership h2 { grid-area: title; font-size: 32px; align-self: start; }
-.leadership > .email { grid-area: mail; place-self: start end; }
 .leadership .portrait { background: #c6cbf8; }
 .president {
   grid-area: president;
@@ -351,7 +359,7 @@ summary .toggle {
 @container (min-width: 450px) {
   .team > .people { min-height: 66px; }
   .members .people {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
     padding: 18px 12px;
     --size: 54px;
     --name: 15px;
@@ -399,12 +407,9 @@ summary .toggle {
   .tools { font-size: 14px; gap: 14px; }
   .meta { font-size: 14px; }
 }
-@media (min-width: 761px) and (max-width: 880px) {
-  .branches .meta { flex-direction: column; align-items: flex-start; min-height: 56px; }
-}
 @media (max-width: 760px) {
   .directory { width: calc(100% - 40px); --photo-gap: 12px; --size: 52px; --name: 17px; }
-  .header { flex-direction: column; align-items: stretch; padding: 20px 0 10px; gap: 14px; }
+  .header { flex-direction: column; align-items: stretch; padding: 20px 0 10px; gap: 10px; }
   .header h1 { font-size: clamp(40px, 11vw, 56px); }
   .directory h2 { font-size: 32px; }
   .search { width: 100%; min-height: 46px; }
@@ -418,8 +423,8 @@ summary .toggle {
     --name: 16px;
     --role: 14px;
     padding: 14px 16px 18px;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: 'title mail' 'president president' 'officers officers';
+    grid-template-columns: 1fr;
+    grid-template-areas: 'title' 'president' 'officers';
   }
   .leadership h2 { font-size: 26px; }
   .directory .email { font-size: 13px; }
