@@ -54,17 +54,25 @@ function Portrait({ person: { name, image, zoom, focus } }) {
   )
 }
 
-function Email({ address, label }) {
+function Email({ address, label, compact = false }) {
   return (
     <a className={s.email} href={`mailto:${address}`} aria-label={`Email ${label} at ${address}`}>
       <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
-      {address}
+      {compact ? (
+        <>
+          <span className={s.address}>{address}</span>
+          <span className={s.emailLabel}>Email {label}</span>
+        </>
+      ) : (
+        address
+      )}
     </a>
   )
 }
 
-function Profile({ person, children }) {
+function Profile({ person, team, children }) {
   const { name, role, linkedin, responsibility } = person
+  const sharedRole = team && role === `${team} Subcommittee` && !responsibility
   return (
     <div className={s.profile}>
       <Portrait person={person} />
@@ -86,7 +94,7 @@ function Profile({ person, children }) {
         ) : (
           <span className={s.name}>{name}</span>
         )}
-        <span className={s.role}>
+        <span className={sharedRole ? 'society-sr-only' : s.role}>
           {role}
           {responsibility && <> · {responsibility}</>}
         </span>
@@ -96,12 +104,12 @@ function Profile({ person, children }) {
   )
 }
 
-function People({ people }) {
+function People({ people, team }) {
   return (
     <ul className={s.people}>
       {people.map((person) => (
         <li key={person.name}>
-          <Profile person={person} />
+          <Profile person={person} team={team} />
         </li>
       ))}
     </ul>
@@ -111,10 +119,8 @@ function People({ people }) {
 function Leadership() {
   return (
     <section id="leadership" className={s.leadership} aria-labelledby="leaders-title">
-      <header>
-        <h2 id="leaders-title">Leadership</h2>
-        <Email address={contacts.leadership} label="leadership" />
-      </header>
+      <h2 id="leaders-title">Leadership</h2>
+      <Email address={contacts.leadership} label="leadership" />
       <div className={s.president}>
         <Profile person={president}>
           <Email address={contacts.president} label="the president" />
@@ -136,11 +142,11 @@ function Leadership() {
 function Team({ team: { id, title, email, leads, members } }) {
   return (
     <li className={s.team}>
-      <div className={s.teamHeading}>
-        <h3 id={`team-${id}`}>{title}</h3>
-        {email && <Email address={email} label={title} />}
-      </div>
+      <h3 className="society-sr-only" id={`team-${id}`}>
+        {title}
+      </h3>
       <People people={leads} />
+      {email && <Email address={email} label={title} compact />}
       {members.length > 0 && (
         <details className={s.members}>
           <summary>
@@ -149,25 +155,28 @@ function Team({ team: { id, title, email, leads, members } }) {
                 <Portrait key={person.name} person={person} />
               ))}
             </span>
-            <span>
-              <span className={s.hide}>Hide </span>
-              {members.length} {members.length === 1 ? 'member' : 'members'}
+            <span className={s.show}>Show {members.length} more</span>
+            <span className={s.hide}>
+              Hide {members.length} {members.length === 1 ? 'member' : 'members'}
             </span>
-            <span className="society-sr-only"> of the {title} subcommittee</span>
+            <span className="society-sr-only"> in {title}</span>
             <span className={s.toggle} aria-hidden="true" />
           </summary>
-          <People people={members} />
+          <People people={members} team={title} />
         </details>
       )}
     </li>
   )
 }
 
-function Branch({ id, title, subtitle, email, children }) {
+function Branch({ id, title, subtitle, count, email, children }) {
   return (
     <details open className={s.branch} id={id}>
       <summary>
         <h2>{title}</h2>
+        <span className={s.count}>
+          {count} {count === 1 ? 'person' : 'people'}
+        </span>
         <span className={s.toggle} aria-hidden="true" />
       </summary>
       <div className={s.meta}>
@@ -236,7 +245,7 @@ function Results({ query, clear }) {
               />
             )}
           </div>
-          <People people={group.people} />
+          <People people={group.people} team={group.title} />
         </section>
       ))}
     </div>
@@ -356,7 +365,14 @@ export default function Committee() {
             <Leadership />
             <div className={s.branches}>
               {branches.map(({ id, vp, title, teams, email }) => (
-                <Branch key={id} id={id} title={title} subtitle={`Reports to ${vp.name}`} email={email}>
+                <Branch
+                  key={id}
+                  id={id}
+                  title={title}
+                  subtitle={`Reports to ${vp.name}`}
+                  email={email}
+                  count={teams.reduce((sum, team) => sum + team.leads.length + team.members.length, 0)}
+                >
                   <ul className={s.teams}>
                     {teams.map((team) => (
                       <Team key={team.id} team={team} />
@@ -368,6 +384,7 @@ export default function Committee() {
             <Branch
               id="representatives"
               title="Student representatives"
+              count={representatives.length}
               subtitle="Report directly to the leadership team"
             >
               <People people={representatives} />

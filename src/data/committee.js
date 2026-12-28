@@ -114,6 +114,7 @@ export const operations = [
       {
         name: 'Chelsea Semou',
         role: 'Head of Outreach',
+        responsibility: 'Sponsorship',
         image: 'Chelsea S.jpeg',
         zoom: 1.45,
         linkedin: 'https://www.linkedin.com/in/chelseasemou/',
