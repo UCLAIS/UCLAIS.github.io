@@ -1,6 +1,6 @@
 export const contacts = {
   president: 'President@uclai.co.uk',
-  leadership: 'info@uclai.co.uk',
+  general: 'info@uclai.co.uk',
   events: 'events@uclai.co.uk',
   nexus: 'nexus@uclai.co.uk',
   sponsorship: 'partnerships@uclai.co.uk',
@@ -44,13 +44,6 @@ export const operations = [
         role: 'Head of Development',
         image: 'Danial Faris.jpeg',
         linkedin: 'https://www.linkedin.com/in/danial-faris-bin-azmi-694258334',
-      },
-      {
-        name: 'Ashmit Mishra',
-        role: 'Welfare Officer',
-        responsibility: 'Manages Development',
-        image: 'Ashmit Mishra.jpeg',
-        linkedin: 'https://www.linkedin.com/in/ashmit-mishra-4ab8bb243/',
       },
     ],
     members: [
@@ -112,15 +105,21 @@ export const operations = [
     email: contacts.sponsorship,
     leads: [
       {
+        name: 'Ashmit Mishra',
+        role: 'Head of Sponsorship',
+        responsibility: 'Welfare Officer',
+        image: 'Ashmit Mishra.jpeg',
+        linkedin: 'https://www.linkedin.com/in/ashmit-mishra-4ab8bb243/',
+      },
+    ],
+    members: [
+      {
         name: 'Chelsea Semou',
         role: 'Head of Outreach',
-        responsibility: 'Sponsorship',
         image: 'Chelsea S.jpeg',
         zoom: 1.45,
         linkedin: 'https://www.linkedin.com/in/chelseasemou/',
       },
-    ],
-    members: [
       {
         name: 'Thomas Grattoni-May',
         role: 'Sponsorship Subcommittee',
@@ -147,6 +146,7 @@ export const events = [
   {
     id: 'events',
     title: 'Events',
+    email: contacts.events,
     leads: [
       {
         name: 'Kanz Maj',
@@ -287,5 +287,5 @@ export const representatives = [
 
 export const branches = [
   { id: 'operations', title: 'Operations', vp: leadership[1], teams: operations },
-  { id: 'events', title: 'Events', vp: leadership[3], teams: events, email: contacts.events },
+  { id: 'events', title: 'Events', vp: leadership[3], teams: events },
 ]
